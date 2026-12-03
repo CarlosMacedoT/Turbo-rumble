@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turbo Rumble</title>
+    <link rel="stylesheet" href="./styles.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="game-container"></div>
+
+    <!-- Menu--> 
+    <div id="pantalla-menu" class="capa-ui">
+        <div class="fondo-arcos">
+            <div class="arco arco-1"></div>
+            <div class="arco arco-2"></div>
+            <div class="arco arco-3"></div>
+        </div>
+
+        <header class="barra-superior">
+            <h1 class="titulo-rumble">TURBO <span>RUMBLE</span></h1>
+        </header>
+
+        <!-- Menu Principal -->
+        <section id="vista-principal" class="vista-menu activa">
+            <div class="lista-opciones">
+                <button class="opcion-ps2 seleccionada" id="btn-1-jugador">
+                    <span class="orbe"></span> 1 Jugador
+                </button>
+
+                <div class="opcion-ps2 fila-selector" id="btn-dificultad">
+                    <span class="etiqueta">Dificultad</span>
+                    <div class="pildora-valor">
+                        <span class="flecha" id="dif-prev">&#9664;</span>
+                        <span id="texto-dificultad">Normal</span>
+                        <span class="flecha" id="dif-next">&#9654;</span>
+                    </div>
+                </div>
+
+                <button class="opcion-ps2" id="btn-carrera-simple">
+                    <span class="orbe"></span> Carrera Simple
+                </button>
+            </div>
+
+            <div class="caja-ayuda">
+                <p id="texto-ayuda">Selecciona 1 Jugador o Carrera Simple para elegir tu auto y pista.</p>
+            </div>
+
+            <div class="titulo-lateral">MENU PRINCIPAL</div>
+        </section>
+
+        <!--  Selección de autos (4 autos, 1 sola versión) -->
+        <section id="vista-autos" class="vista-menu">
+            <div class="panel-seleccion-autos">
+                <div class="lista-4-autos" id="contenedor-lista-autos">
+                    <!-- Se llena dinámicamente desde carros.js -->
+                </div>
+
+                <div class="tarjeta-auto-activo">
+                    <div class="marco-visor-3d" id="visor-auto-3d">
+                        <!-- Aqui se ve el auto rotando  -->
+                    </div>
+                    <h2 id="nombre-auto-activo">MAELSTROM</h2>
+                    <div class="stats-auto">
+                        <div class="stat-fila">
+                            <span>Velocidad</span>
+                            <div class="barra"><div id="stat-vel" class="relleno"></div></div>
+                        </div>
+                        <div class="stat-fila">
+                            <span>Aceleración</span>
+                            <div class="barra"><div id="stat-acel" class="relleno"></div></div>
+                        </div>
+                        <div class="stat-fila">
+                            <span>Manejo</span>
+                            <div class="barra"><div id="stat-giro" class="relleno"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acciones-pie">
+                <button class="boton-retro" id="btn-volver-menu">&#9664; Volver</button>
+                <button class="boton-continuar" id="btn-ir-mapas">Elegir Mapa &#9654;</button>
+            </div>
+
+            <div class="titulo-lateral">SELECCIÓN DE AUTOS</div>
+        </section>
+
+        <!-- Selección de mapa (2 MAPAS) -->
+        <section id="vista-mapas" class="vista-menu">
+            <div class="panel-seleccion-mapas" id="contenedor-mapas">
+                <!-- Se llena dinamicamente desde escenario.js -->
+            </div>
+
+            <div class="acciones-pie">
+                <button class="boton-retro" id="btn-volver-autos">&#9664; Volver</button>
+                <button class="boton-continuar" id="btn-iniciar-carrera">&#9654; ¡ARRANCAR CARRERA!</button>
+            </div>
+
+            <div class="titulo-lateral">SELECCIÓN DE MAPAS</div>
+        </section>
+    </div>
+
+    <!-- HUD de carrera (solo KM/H y minimapa) -->
+    <div id="hud-carrera" class="oculto">
+        <!-- Minimapa a la izquierda -->
+        <div class="contenedor-minimapa">
+            <canvas id="canvas-minimapa" width="190" height="190"></canvas>
+        </div>
+
+        <!-- Velocímetro KM/H a la derecha -->
+        <div class="contenedor-velocimetro">
+            <div class="arco-rpm">
+                <div class="numero-kmh" id="hud-kmh">000</div>
+                <div class="etiqueta-kmh">KM/H</div>
+            </div>
+        </div>
+        
+
+        <!-- Boton discreto para volver al menu -->
+        <button id="btn-salir-carrera" title="Volver al menú">MENÚ (ESC)</button>
+    </div>
+
+    <!-- Codigo principal del juego -->
+    <script type="module" src="./javascript/main.js"></script>
+</body>
+</html>
